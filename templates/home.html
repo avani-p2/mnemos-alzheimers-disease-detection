@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mnemos | Early Detection of Alzheimer’s Disease</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='homestyle.css') }}">
+</head>
+<body>
+    <nav class="top-nav">
+    <div class="nav-brand">Mnemos</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Diagnosis</a>
+        <a href="#mri-section">MRI</a>
+    </div>
+    </nav>
+    <!-- Branding Card -->
+    <header class="brand-card">
+        <h1>🌿 Mnemos 🌿</h1>
+        <p class="tagline">Where Machine Learning Meets Memory Care</p>
+    </header>
+
+    <!-- Alzheimer’s Section -->
+    <main>
+        <section class="section">
+            <div class="info-card">
+                <h2>Understanding Alzheimer’s Disease</h2>
+                <p>
+                    Alzheimer’s disease is a progressive neurodegenerative disorder that affects memory,
+                    thinking, and behavior. It begins subtly — with forgetfulness and mild confusion —
+                    but gradually interferes with daily tasks, communication, and personality.
+                </p>
+                <p>
+                    The disease causes abnormal protein build-up in the brain, leading to the formation
+                    of amyloid plaques and tau tangles. These changes damage neural connections,
+                    causing the brain to shrink over time.
+                </p>
+                <p>
+                    Detecting Alzheimer’s early is crucial — interventions at initial stages can help
+                    slow progression, improve quality of life, and support families in managing care.
+                </p>
+            </div>
+
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Brain-ALZH.png/250px-Brain-ALZH.png"
+                     alt="Alzheimer Brain Diagram">
+                <p class="caption">
+                    Diagram of a normal brain compared to the brain of an Alzheimer’s patient <br>
+                    <span>(Source: Wikipedia)</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Why Mnemos Section -->
+        <section class="why-card">
+            <h2>Why <em>Mnemos</em>?</h2>
+            <p>
+                Our product takes its name from <strong>Mnemosyne</strong>, the
+                <strong>Greek goddess of memory</strong> —
+                the mother of the Muses and the keeper of all recollections.
+            </p>
+            <p>
+                Just as Mnemosyne symbolized the <strong>power of remembrance</strong>,
+                our tool — <em>Mnemos</em> — is built to preserve and protect memory through technology.
+            </p>
+            <p>
+                By combining neuroscience and machine learning, <em>Mnemos</em> carries forward the spirit
+                of the goddess, helping doctors
+                <strong>safeguard the memories of those at risk of Alzheimer’s</strong>.
+            </p>
+        </section>
+
+        <!-- Product Section -->
+        <section class="product-card">
+            <h2>Our Product: Mnemos</h2>
+            <p>
+                <strong>Mnemos</strong> is an intelligent decision-support system designed to assist doctors
+                and neurologists in the early detection and assessment of Alzheimer’s disease.
+                By integrating clinical test scores and MRI-based biomarkers, Mnemos provides
+                data-driven insights that help healthcare professionals make more informed diagnostic decisions.
+            </p>
+            <p>
+                Using advanced machine learning models, it analyzes key indicators such as cognitive
+                performance (MMSE, ADAS13) and brain imaging parameters (Hippocampus and Ventricles volume)
+                to predict the likelihood and stage of Alzheimer’s — from Non-Demented to Moderate Dementia.
+            </p>
+            <p>
+                Based on the results, Mnemos provides one of the following diagnostic insights:<br>
+                <strong>🧠 Non Demented — Healthy Cognitive Function</strong><br>
+                <strong>🩺 Very Mild Dementia — Early Signs Detected</strong><br>
+                <strong>⚠️ Mild Dementia — Monitor Cognitive Decline</strong><br>
+                <strong>🚨 Moderate Dementia — Significant Cognitive Impairment</strong>
+            </p>
+            <p>
+                <strong>Mnemos does not replace clinical expertise — it enhances it.</strong><br>
+                It serves as a reliable diagnostic companion, enabling timely, evidence-based
+                interventions that support better patient outcomes and more personalized treatment planning.
+            </p>
+
+            <a href="/predict" class="start-btn">🧠 Start Diagnosis</a>
+        </section>
+
+        <!-- MRI Diagnosis Section -->
+        <section class="mri-card" id="mri-section">
+            <h2>MRI-Based Alzheimer’s Detection</h2>
+            <p>
+            Upload a brain MRI scan to receive an AI-assisted assessment for Alzheimer’s disease.
+            This module uses a Convolutional Neural Network trained on structural MRI data.
+            </p>
+
+            <form method="POST" action="/mri-predict#mri-section" enctype="multipart/form-data">
+                <input type="file" name="mri_file" accept="image/*" required>
+                <br><br>
+                <button type="submit" class="start-btn">🔍 Analyze MRI</button>
+            </form>
+
+            {% if mri_prediction %}
+    <div class="result
+        {% if mri_confidence|float < 33 %}
+        low-risk
+        {% elif mri_confidence|float < 67 %}
+            medium-risk
+        {% else %}
+            high-risk
+        {% endif %}
+    ">
+        <p class="result-title"><strong>{{ mri_prediction }}</strong></p>
+
+        <p class="risk-label">
+            Risk level:
+            {% if mri_confidence|float < 33 %}
+                Low
+            {% elif mri_confidence|float < 67 %}
+                Moderate
+            {% else %}
+                High
+            {% endif %}
+        </p>
+
+        <p>Estimated Alzheimer’s likelihood: {{ mri_confidence }}%</p>
+
+        <!-- Probability bar -->
+        <div class="probability-bar">
+            <div class="probability-fill" style="width: {{ mri_confidence }}%;"></div>
+        </div>
+
+        <p class="note">
+            Note: This value represents the model’s estimated probability of Alzheimer’s disease for this MRI image.
+        </p>
+    </div>
+    {% endif %}
+
+
+    </section>
+
+        <!-- Guidelines Section -->
+        <section class="guidelines-card">
+            <h2>📊 Understanding Our Diagnosis Guidelines</h2>
+            <p>
+                Mnemos analyzes key cognitive and neuroimaging indicators to assess the likelihood of Alzheimer’s.
+                Each prediction is based on standardized medical and neuropsychological measures.
+            </p>
+            <ul>
+                <li>🧠 <strong>MMSE</strong> – Mini-Mental State Exam (0–30, higher = better cognition)</li>
+                <li>🧩 <strong>ADAS13</strong> – Alzheimer’s Disease Assessment Scale (higher = worse cognition)</li>
+                <li>🩺 <strong>CDRSB</strong> – Clinical Dementia Rating (0–18, higher = worse cognition)</li>
+                <li>📋 <strong>FAQ</strong> – Functional Activities Questionnaire (higher = worse cognition)</li>
+                <li>👵 <strong>Age</strong> – Patient age (typically 60–90)</li>
+                <li>🧬 <strong>Hippocampus Volume</strong> – Memory-related brain region (lower = more atrophy)</li>
+                <li>💧 <strong>Ventricles Volume</strong> – Cerebral fluid space (higher = more atrophy)</li>
+                <li>🧩 <strong>Whole Brain Volume</strong> – Total brain tissue (lower = more atrophy)</li>
+            </ul>
+
+            <a href="/features" class="start-btn">📘 Learn More About These Features</a>
+        </section>
+    </main>
+
+</body>
+</html>

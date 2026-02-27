@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Alice&display=swap');
+
+body {
+    font-family: 'Alice', serif;
+    margin: 0;
+    padding: 0;
+    background: url('https://i.pinimg.com/736x/3a/1b/48/3a1b48c623b0c0df8830fa28d564fc6d.jpg') repeat;
+    background-size: contain;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Overlay for readability */
+.overlay {
+    background: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Result Card */
+.result-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    padding: 40px 60px;
+    max-width: 900px;
+    width: 90%;
+    animation: fadeIn 1s ease-in-out;
+    backdrop-filter: blur(8px);
+}
+
+/* Headings */
+.result-card h1,
+.result-card h2 {
+    font-family: 'Sacramento', cursive;
+    color: #1c5a50;
+    text-align: center;
+}
+
+.result-card h1 {
+    font-size: 3rem;
+    margin-bottom: 25px;
+}
+
+.result-card h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #2a7c6f;
+}
+
+/* Result Text */
+.result-text {
+    font-family: 'Alice', serif;
+    text-align: center;
+    font-size: 1.3rem;
+    color: #1a1a1a;
+    background: #e9f8ef;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Feature Grid */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.feature-item {
+    background: rgba(240, 240, 240, 0.85);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Feature headings and text */
+.feature-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: #216d62;
+}
+
+.feature-item p {
+    font-family: 'Alice', serif;
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #2a7c6f;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 30px;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.btn:hover {
+    background: #1c5a50;
+    transform: scale(1.05);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🌸 Responsive Design */
+@media (max-width: 1024px) {
+    .result-card {
+        padding: 35px 45px;
+        max-width: 700px;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    .result-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .result-card {
+        padding: 25px 30px;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .result-text {
+        font-size: 1.05rem;
+        padding: 12px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .overlay {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .result-card {
+        padding: 20px;
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .result-text {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .feature-item h3 {
+        font-size: 1.2rem;
+    }
+
+    .feature-item p {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        font-size: 0.95rem;
+        padding: 10px 20px;
+        border-radius: 8px;
+    }
+}

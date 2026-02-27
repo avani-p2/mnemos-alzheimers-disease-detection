@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mnemos – Diagnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Alice&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <div class="container">
+        <div class="card fade-in">
+            <h1>Mnemos</h1>
+            <p class="subtitle">Early Detection. Smarter Decisions.</p>
+
+            <form action="{{ url_for('predict') }}" method="POST" class="form-grid">
+                <div class="input-card"><input type="number" step="any" name="MMSE" placeholder="MMSE Score" required></div>
+                <div class="input-card"><input type="number" step="any" name="ADAS13" placeholder="ADAS13 Score" required></div>
+                <div class="input-card"><input type="number" step="any" name="CDRSB" placeholder="CDRSB" required></div>
+                <div class="input-card"><input type="number" step="any" name="FAQ_bl" placeholder="FAQ_bl" required></div>
+                <div class="input-card"><input type="number" step="any" name="AGE" placeholder="Age" required></div>
+                <div class="input-card"><input type="number" step="any" name="Hippocampus" placeholder="Hippocampus Volume" required></div>
+                <div class="input-card"><input type="number" step="any" name="Ventricles" placeholder="Ventricles Volume" required></div>
+                <div class="input-card"><input type="number" step="any" name="WholeBrain" placeholder="Whole Brain Volume" required></div>
+                <button type="submit" class="btn">🔍 Predict</button>
+              </form>
+        </div>
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+    }, { threshold: 0.2 });
+
+    // Observe both the card and its input cards
+    document.querySelectorAll(".card, .input-card").forEach(el => observer.observe(el));
+});
+</script>
+
+</body>
+</html>

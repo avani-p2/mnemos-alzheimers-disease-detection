@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mnemos | Feature Explanation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='featurestyle.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Feature Insights — How Mnemos Makes Its Predictions</h1>
+        <p>Each feature represents a key biological or cognitive signal used by our machine learning model.</p>
+
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>Meaning</th>
+            </tr>
+            <tr><td>MMSE</td><td>Mini-Mental State Exam (0–30). Evaluates general cognitive function.</td></tr>
+            <tr><td>ADAS13</td><td>Alzheimer’s Disease Assessment Scale. Higher scores indicate more severe symptoms.</td></tr>
+            <tr><td>CDRSB</td><td>Clinical Dementia Rating Sum of Boxes. Measures memory, judgment, and problem-solving.</td></tr>
+            <tr><td>FAQ</td><td>Functional Activities Questionnaire. Tests ability to perform daily tasks independently.</td></tr>
+            <tr><td>Age</td><td>Patient’s chronological age. Older age increases risk probability.</td></tr>
+            <tr><td>Hippocampus Volume</td><td>Assesses atrophy in the hippocampus — crucial for memory and learning.</td></tr>
+            <tr><td>Ventricles Volume</td><td>Larger ventricle volume indicates loss of brain tissue.</td></tr>
+            <tr><td>Whole Brain Volume</td><td>Overall brain tissue measurement — smaller volumes suggest degeneration.</td></tr>
+        </table>
+
+        <a href="/" class="home-btn">🏡 Back to Home</a>
+    </div>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const table = document.querySelector("table");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                table.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    observer.observe(table);
+});
+</script>
+
+</body>
+</html>

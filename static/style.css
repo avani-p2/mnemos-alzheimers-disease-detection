@@ -1,0 +1,212 @@
+/* Reset + Font Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Alice', serif;
+    color: rgba(15, 29, 42, 0.9);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 🏞 Background Image */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://i.pinimg.com/736x/3a/1b/48/3a1b48c623b0c0df8830fa28d564fc6d.jpg") repeat;
+    background-size: contain;
+    background-attachment: fixed;
+    filter: brightness(0.9);
+    z-index: -2;
+    animation: slowPan 40s ease-in-out infinite alternate;
+}
+
+@keyframes slowPan {
+    0% { transform: scale(1) translateY(0px); }
+    100% { transform: scale(1.05) translateY(15px); }
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 29, 42, 0.3);
+    z-index: -1;
+}
+
+/* 🧾 Container */
+.container {
+    width: 90%;
+    max-width: 900px;
+    padding: 2rem;
+    z-index: 10;
+}
+
+/* 🪞 Main Card */
+.card {
+    background: rgba(248, 243, 223, 0.92);
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(15, 29, 42, 0.3);
+    padding: 2.8rem 2.2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transform: translateY(25px);
+    opacity: 0;
+    transition: all 1.2s ease;
+}
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 🧠 Heading */
+h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 3.5rem;
+    color: rgba(72, 114, 153);
+    text-shadow: 0 0 15px rgba(72, 114, 153, 0.7);
+    margin-bottom: 0.8rem;
+    animation: glowPulse 3s infinite alternate ease-in-out;
+}
+@keyframes glowPulse {
+    from { text-shadow: 0 0 10px rgba(72, 114, 153, 0.5); }
+    to { text-shadow: 0 0 25px rgba(72, 114, 153, 1); }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: rgba(15, 29, 42, 0.8);
+    margin-bottom: 2rem;
+}
+
+/* 🎛 Input Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    margin-bottom: 2rem;
+}
+
+/* 🧾 Input Cards */
+.input-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(15, 29, 42, 0.15);
+    width: 100%;
+    max-width: 280px;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all 0.9s ease;
+}
+.input-card.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+.input-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(72, 114, 153, 0.25);
+}
+
+/* 🧍 Inputs */
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(72, 114, 153, 0.3);
+    border-radius: 12px;
+    background: #fdfcf9;
+    color: #081A39;
+    outline: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+input:focus {
+    border-color: rgba(72, 114, 153, 0.8);
+    box-shadow: 0 0 10px rgba(72, 114, 153, 0.4);
+    transform: scale(1.03);
+}
+
+/* 🧩 Predict Button */
+.btn {
+    background: rgba(72, 114, 153);
+    color: #f8f3df;
+    border: none;
+    border-radius: 30px;
+    padding: 0.9rem 2.5rem;
+    font-weight: bold;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: block;
+    margin: 1.5rem auto 0 auto;
+    box-shadow: 0 6px 18px rgba(72, 114, 153, 0.3);
+    transition: all 0.35s ease;
+}
+.btn:hover {
+    background: rgba(15, 29, 42);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(15, 29, 42, 0.35);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .container {
+        width: 95%;
+        padding: 1.5rem 1rem;
+    }
+
+    .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    input {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 1rem;
+        padding: 1rem;
+        border-radius: 25px;
+    }
+
+    .input-card {
+        max-width: 100%;
+    }
+}
+
+/* 📱 Small Phones (Under 480px) */
+@media (max-width: 480px) {
+    h1 { font-size: 2.2rem; }
+    .card { padding: 1.2rem; }
+    .subtitle { font-size: 0.95rem; }
+    .btn { font-size: 0.9rem; padding: 0.9rem; }
+    input { font-size: 0.85rem; }
+}

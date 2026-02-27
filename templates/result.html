@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result – Mnemos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='resultstyle.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay">
+        <div class="result-card">
+            <h1>🧠 Prediction Result</h1>
+            <p class="result-text">{{ prediction_text|safe }}</p>
+
+            <h2>📊 Detailed Feature Analysis</h2>
+            <div class="feature-grid">
+                {% for feature, description in feature_analysis.items() %}
+                    <div class="feature-item">
+                        <h3>{{ feature }}</h3>
+                        <p>{{ description }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <a href="{{ url_for('home') }}" class="btn">🔁 Run Another Test</a>
+        </div>
+    </div>
+</body>
+</html>
